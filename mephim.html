@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mê Phim - Magic White Intro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body, html {
+            width: 100%;
+            height: 100vh;
+            background: #000510; /* Nền tối sâu */
+            background: radial-gradient(circle at center, #001f4d 0%, #000510 100%);
+            overflow: hidden; /* Cấm cuộn */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Dancing Script', cursive;
+            position: relative; /* Để chứa các hạt rơi */
+        }
+
+        /* --- CONTAINER CHÍNH --- */
+        .container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            align-items: center;
+            position: relative;
+            z-index: 10; /* Nằm trên lớp hạt rơi */
+        }
+
+        /* --- LỚP NỀN HẠT RƠI (STAR PARTICLES) --- */
+        #star-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1; /* Nằm dưới cùng */
+            pointer-events: none; /* Không cản trở click */
+        }
+
+        .star {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.8); /* Màu trắng */
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            /* Hiệu ứng rơi và lấp lánh kết hợp */
+            animation: fall linear infinite, twinkle 2s ease-in-out infinite;
+        }
+
+        /* --- ANIMATIONS CHO HẠT RƠI --- */
+        @keyframes fall {
+            from {
+                transform: translateY(-10vh); /* Bắt đầu từ trên đỉnh màn hình */
+            }
+            to {
+                transform: translateY(110vh); /* Rơi xuống dưới đáy màn hình */
+            }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+        /* --- VÒNG CUNG (NẰM SAU) --- */
+        .arc-wrapper {
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -100%);
+            width: 80vw;
+            max-width: 480px;
+            z-index: 5; /* Cao hơn hạt rơi, thấp hơn lâu đài */
+            pointer-events: none;
+        }
+
+        .arc-svg { width: 100%; height: auto; fill: none; }
+
+        .white-arc {
+            stroke: rgba(255, 255, 255, 0.35); /* Trắng mờ */
+            stroke-width: 2.5; /* Nét dày mượt */
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: drawArc 4s ease-out forwards;
+            animation-delay: 0.8s;
+        }
+
+        /* --- LÂU ĐÀI (NẰM TRÊN VÒNG CUNG - CHỈ LÀM SÁNG) --- */
+        .castle-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 52vh; 
+            width: 100%;
+            z-index: 6; /* Cao hơn cung */
+        }
+
+        .castle-img {
+            height: 100%;
+            width: 450px; 
+            max-width: 90vw;
+            object-fit: fill; 
+            /* Lâu đài màu trắng + Chỉ làm sáng nhẹ (bỏ hoàn toàn drop-shadow vàng) */
+            filter: brightness(0) invert(1) brightness(1.2); 
+            opacity: 0;
+            animation: fadeIn 2.5s ease-out forwards;
+        }
+
+        /* --- CHỮ "MÊ PHIM" (LỚN HƠN & DỊCH LÊN) --- */
+        .brand-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 25vh;
+            z-index: 7;
+            position: relative;
+            top: -30px; /* Dịch lên một chút */
+        }
+
+        .brand-box h1 {
+            /* Cỡ chữ cực đại */
+            font-size: clamp(90px, 18vh, 160px); 
+            color: #fff;
+            margin: 0;
+            font-weight: 900;
+            -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.7); 
+            text-shadow: 0 0 25px rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            animation: fadeIn 2s forwards;
+            animation-delay: 1.8s;
+        }
+
+        /* --- NÚT KHÁM PHÁ (MỀM MẠI) --- */
+        /* --- NÚT KHÁM PHÁ MỀM MẠI --- */
+        .explore-btn {
+            margin-top: 15px;
+            padding: 12px 45px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 12px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+            
+            /* Hiệu ứng nền kính mờ mềm mại */
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            
+            /* Viền mờ nhẹ */
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px; /* Bo tròn hoàn toàn */
+            
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 5px; /* Giãn chữ tạo sự sang trọng */
+            
+            opacity: 0;
+            animation: fadeIn 1.5s forwards;
+            animation-delay: 2.8s;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            
+            /* Bóng đổ mờ bao quanh nút */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .explore-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+            color: #fff;
+            letter-spacing: 7px; /* Chữ giãn thêm khi hover */
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.15);
+            transform: scale(1.05);
+        }
+
+        @keyframes drawArc { to { stroke-dashoffset: 0; } }
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: translateY(20px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+    </style>
+</head>
+<body>
+
+    <div id="star-container"></div>
+
+    <div class="container">
+        <div class="arc-wrapper">
+            <svg class="arc-svg" viewBox="0 0 400 200">
+                <path class="white-arc" d="M 40,160 A 160,130 0 0,1 360,160" />
+            </svg>
+        </div>
+
+        <div class="castle-box">
+            <img src="castle1.png" alt="Castle" class="castle-img">
+        </div>
+
+        <div class="brand-box">
+            <h1>Mê Phim</h1>
+            <a href="#" class="explore-btn">Khám phá</a>
+        </div>
+    </div>
+
+    <script>
+        function createStars() {
+            const container = document.getElementById('star-container');
+            const starCount = 60; // Số lượng hạt bụi sao
+
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+
+                // Kích thước ngẫu nhiên (nhỏ mờ)
+                const size = Math.random() * 3 + 1 + 'px';
+                star.style.width = size;
+                star.style.height = size;
+
+                // Vị trí ngang ngẫu nhiên
+                star.style.left = Math.random() * 100 + 'vw';
+
+                // Thời gian rơi ngẫu nhiên (để các hạt không rơi cùng lúc)
+                const duration = Math.random() * 5 + 3 + 's'; // Từ 3 đến 8 giây
+                star.style.animationDuration = duration + ', 2s'; // duration cho 'fall', 2s cho 'twinkle'
+
+                // Thời gian trễ ngẫu nhiên (để hiệu ứng bắt đầu từ tốn)
+                star.style.animationDelay = Math.random() * 5 + 's';
+
+                // Độ mờ ngẫu nhiên
+                star.style.opacity = Math.random() * 0.5 + 0.3;
+
+                container.appendChild(star);
+            }
+        }
+
+        // Chạy hàm tạo sao khi trang tải xong
+        window.onload = createStars;
+    </script>
+
+</body>
+</html>
